@@ -5,3 +5,7 @@ desktop.ini
 
 # LibreOffice lock files
 .~lock.*#
+
+# graphify project-local graph (derived artifacts)
+graphify-out/
+.graphify_*
