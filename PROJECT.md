@@ -4,6 +4,8 @@
 
 A static, single-page marketing website for **A to Z Home Improvements Multi-Trades LLC**. The immediate goal is to create a credible GitHub Pages preview that Jim can show to the owners as a low-risk demonstration before discussing paid hosting, a custom domain, form processing, payments, or broader business workflow improvements.
 
+**Status (2026-07-24):** Phases 1–3 complete. The MVP is built, QA'd, and deployed live at **https://jimfitzpatrick87.github.io/atoz-home-improvements-site/** (public GitHub Pages, HTTPS, verified desktop + mobile). Phase 4 (owner review and a scoped iteration plan) is next — see `master_plan.md`.
+
 ## Business Identity
 
 - **Business:** A to Z Home Improvements Multi-Trades LLC
@@ -43,7 +45,7 @@ Create a clean, trustworthy contractor website that:
 - Hero section with call, text, and email actions
 - Services section
 - About / trust section
-- Stock-image gallery
+- Project gallery (currently clearly-labeled "coming soon" placeholders; stock imagery deferred, owner photos in Phase 4)
 - Before-and-after section using clearly marked demonstration content
 - Testimonials section using clearly labeled placeholders
 - Visual-only estimate request form
@@ -149,6 +151,7 @@ flowchart LR
 - Keep business content centralized and easy to update.
 - Optimize images before committing them.
 - Use relative paths compatible with GitHub Pages project sites.
+- Pages builds from `master`/root via Jekyll; `_config.yml` keeps `docs/`, `design-source/`, and `*.md` off the published site. Never add a `.nojekyll` file (it would expose them).
 - Never commit private customer data.
 - Do not fabricate testimonials, completed projects, credentials, or claims.
 

@@ -20,10 +20,10 @@ Before implementation or review:
 - Use vanilla JavaScript only for necessary progressive enhancement.
 - Keep the site functional without JavaScript where practical.
 - Prefer simple, readable files over abstractions or tooling.
-- Maintain compatibility with GitHub Pages using relative URLs.
+- Maintain compatibility with GitHub Pages using relative URLs. Pages builds from `master`/root via Jekyll; `_config.yml` excludes `docs/`, `design-source/`, and `*.md`. Never add a `.nojekyll` file (it would publish those internal files).
 - Build mobile-first, then verify tablet and desktop layouts.
 - Keep reusable colors, spacing, and typography in CSS custom properties.
-- Use appropriately licensed, optimized stock images for the demo.
+- The demo currently ships clearly-labeled "coming soon" placeholders instead of stock imagery (deferred). If sourcing stock later, use appropriately licensed, optimized images and never present them as A to Z's own work.
 
 ## Content Integrity
 

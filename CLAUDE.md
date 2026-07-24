@@ -16,6 +16,8 @@
 - `docs/FILE_STRUCTURE.md` — repository organization.
 - `docs/CONTENT_STRATEGY.md` — approved public copy and content restrictions.
 - `docs/ASSET_REQUIREMENTS.md` — logo, stock-image, and future photo guidance.
+- `docs/OUTREACH_BRIEF.md` — portable context for drafting the owner outreach email.
+- `Fable_review_projectupdate.md` — read-only project review (Phase 3).
 
 ## What Is This Project?
 
@@ -23,11 +25,12 @@ This is a low-cost sales-demo website for A to Z Home Improvements Multi-Trades 
 
 ## Current Development Status
 
-**Phase in progress:** Phase 1 — Content and Asset Preparation
+**Current phase:** Phase 4 — Owner Review and Iteration Plan (Phases 1–3 complete)
+**Live preview:** https://jimfitzpatrick87.github.io/atoz-home-improvements-site/
 **Platform target:** Responsive web / GitHub Pages
 **Dev environment:** Windows 11, VS Code, PowerShell
 
-No website implementation is confirmed working yet. The documentation scaffold and MVP direction are established.
+The single-page MVP is built, QA'd, and deployed live on GitHub Pages (public, HTTPS), verified on desktop and mobile. A Fable review passed with no blocking findings. Next work is owner review, then a scoped iteration plan — not new features. Do not build live capabilities (form delivery, payments, domain) until the owners review the preview and approve a budgeted scope.
 
 ## Architecture
 
@@ -59,9 +62,9 @@ Testimonials must be clearly labeled as placeholders. Stock images must not be p
 
 Do not add React, a CMS, form processing, payments, online scheduling, customer accounts, or invoice tools until the owners review the marketing MVP and approve the next priority.
 
-### GitHub Pages Paths
+### GitHub Pages Paths & Build
 
-Use relative asset paths so the site works when hosted under a repository subpath.
+Use relative asset paths so the site works when hosted under a repository subpath. Pages builds from `master`/root via Jekyll; `_config.yml` excludes `docs/`, `design-source/`, `ProjectOps/`, and `*.md` so only the site itself is published. **Never add a `.nojekyll` file** — it bypasses that exclude list and would expose internal docs and the `design-source/` binaries.
 
 ### Business Claims
 
@@ -87,10 +90,10 @@ Services and copy rules live in `docs/CONTENT_STRATEGY.md`.
 
 ## Known Issues & Pending Work
 
-- [ ] Obtain a clean digital copy or crop of the existing logo.
-- [ ] Select appropriately licensed stock imagery.
-- [ ] Confirm exact hero copy and section copy.
-- [ ] Implement and deploy the GitHub Pages preview.
+- [x] Implement and deploy the GitHub Pages preview — live at the URL above.
+- [ ] Replace the interim low-res logo JPG with an owner-supplied transparent/high-res version (and a matching favicon).
+- [ ] Confirm exact hero copy and section copy with the owners.
+- [ ] Replace clearly-labeled gallery / before-after / testimonial placeholders with real owner-supplied content (if retained).
 - [ ] Collect owner feedback before planning live features.
 
 ## AI Routing

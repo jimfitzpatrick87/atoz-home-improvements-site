@@ -43,15 +43,15 @@ No framework, database, build pipeline, form backend, payment integration, or cu
 
 ## Local Preview
 
-Open `index.html` directly in a browser during early development. A lightweight local server may be used if browser security rules affect asset loading.
-
-Example with Python:
+Serve the folder over HTTP so relative asset paths and the GitHub Pages project
+subpath behave the way they will in production. With Python:
 
 ```powershell
 python -m http.server 8000
 ```
 
-Then open `http://localhost:8000`.
+Then open `http://localhost:8000`. Opening `index.html` directly via `file://`
+works for a quick glance but does not reflect how paths resolve when hosted.
 
 ## Content and Privacy
 

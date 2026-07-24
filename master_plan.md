@@ -1,6 +1,6 @@
 # Master Plan — A to Z Home Improvements Website
 
-**Status:** Active · **Current Phase:** 3 · **Updated:** 2026-07-23
+**Status:** Active · **Current Phase:** 4 · **Updated:** 2026-07-24
 
 ## Product Direction
 
@@ -33,18 +33,20 @@ Build the smallest credible single-page marketing site needed to demonstrate the
 
 **Completion gate:** Met on desktop — no console errors, no private or misleading content. Mobile breakpoints written but not yet confirmed on a real device (see Phase 3).
 
-## Phase 3 — QA and GitHub Pages Preview ⬜ NOT STARTED
+## Phase 3 — QA and GitHub Pages Preview ✅ COMPLETE
 
 **Goal:** Produce a reliable preview URL for owner review.
 
-- [ ] Optimize images and verify page performance.
-- [ ] Test phone, SMS, email, navigation, and demo-form behavior.
-- [ ] Test keyboard navigation and responsive widths.
-- [ ] Validate relative asset paths for GitHub Pages.
-- [ ] Deploy to GitHub Pages.
-- [ ] Test the production preview on mobile and desktop.
+**Live preview:** https://jimfitzpatrick87.github.io/atoz-home-improvements-site/
 
-**Completion gate:** A public preview URL works correctly and is ready to show the owners.
+- [x] Optimize images and verify page performance — served payload is already tiny (8KB logo + inline SVGs + CSS/JS); confirmed via the Network panel. Unreferenced design-source binaries moved to `design-source/` (off the served site).
+- [x] Test phone, SMS, email, navigation, and demo-form behavior — all 9 tel/sms/mailto links correct; nav toggle works; form is honest and transmits nothing (zero network calls on submit).
+- [x] Test keyboard navigation and responsive widths — skip link + anchors resolve, focus-visible rings present; breakpoints (960/720/560) verified in CSS; no horizontal overflow.
+- [x] Validate relative asset paths for GitHub Pages — all paths relative; confirmed live that assets resolve under the `/atoz-home-improvements-site/` subpath.
+- [x] Deploy to GitHub Pages — `_config.yml` excludes docs/design-source/*.md; Pages built from `master`/root, HTTPS enforced. Served paths return 200; excluded paths return 404.
+- [x] Test the production preview on mobile and desktop — verified live (no console errors); owner-side nav/links confirmed working by Jim on both PC and phone.
+
+**Completion gate:** Met — a public preview URL works correctly and is ready to show the owners.
 
 ## Phase 4 — Owner Review and Iteration Plan ⬜ NOT STARTED
 

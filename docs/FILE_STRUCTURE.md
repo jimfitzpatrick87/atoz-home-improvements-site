@@ -1,25 +1,34 @@
 # File Structure — A to Z Home Improvements Website
 
-## Planned Repository Layout
+## Actual Repository Layout
+
+Reflects the repo as built (Phases 1-2) and deployed (Phase 3). The published
+GitHub Pages site contains ONLY the served files below; everything else is kept
+in the repo for the record but excluded from the public site by `_config.yml`.
 
 ```text
 atoz-home-improvements-site/
-├── index.html
-├── styles.css
-├── script.js                 # Optional; only small progressive enhancements
-├── favicon.ico               # Added after logo asset preparation
+├── index.html                 # The single page: content, structure, links, form markup
+├── styles.css                 # Full visual system, responsive layout, a11y states
+├── script.js                  # Small vanilla-JS progressive enhancement (nav, form msg, reveal)
+├── favicon.svg                # Interim favicon (replace with mark from real high-res logo)
+├── _config.yml                # Jekyll/Pages build config: exclude list (see below)
 ├── assets/
 │   └── images/
-│       ├── logo.*
-│       ├── hero.*
-│       ├── services/
-│       ├── gallery/
-│       └── before-after/
+│       ├── .gitkeep
+│       └── AtoZ_logo.jpg       # Interim served logo (transparent/high-res PNG is a TODO)
+├── design-source/             # NOT served (excluded) — editable brand-source binaries
+│   ├── AtoZ_logo.odg
+│   ├── business_card_front.jpg
+│   ├── business_card_front.odg
+│   └── business_card_front_scan.jpg
 ├── README.md
 ├── PROJECT.md
 ├── AGENTS.md
 ├── CLAUDE.md
 ├── master_plan.md
+├── design_review.md
+├── Fable_review_projectupdate.md
 ├── .projectops
 └── docs/
     ├── PLAN_HANDOFF.md
@@ -33,21 +42,40 @@ atoz-home-improvements-site/
         └── .gitkeep
 ```
 
+## GitHub Pages Build (`_config.yml`)
+
+Pages publishes the whole `master` branch root through Jekyll. `_config.yml`'s
+`exclude:` list keeps internal files off the public site: `design-source/`,
+`docs/`, `ProjectOps/`, `.projectops`, and all `*.md`. Only `index.html`,
+`styles.css`, `script.js`, `favicon.svg`, and `assets/images/` are published.
+
+- **Do NOT add a `.nojekyll` file** — it bypasses `_config.yml` `exclude:` and would
+  publish every internal doc and the `design-source/` binaries.
+- The served files contain no Jekyll/Liquid tokens (`{{` / `{%`), so Jekyll passes
+  them through unchanged.
+- Verified live: served paths return 200; `docs/`, `design-source/`, and `*.md`
+  return 404 on the Pages URL.
+
 ## Ownership
 
 ### Public Site Files
 
 - `index.html` owns page content, semantic structure, links, and form markup.
 - `styles.css` owns the visual system, responsive layout, component styling, and accessibility states.
-- `script.js` exists only if a small interaction cannot be handled honestly and accessibly without JavaScript.
+- `script.js` owns small progressive enhancements only: mobile nav toggle, the honest
+  demo-form status message, and the motion-safe scroll reveal. The page is fully usable
+  without it.
 
 ### Assets
 
-- `assets/images/logo.*` contains a cleaned version of the existing brand mark.
-- `assets/images/hero.*` contains the primary licensed stock image.
-- `assets/images/services/` contains service-supporting imagery or icons.
-- `assets/images/gallery/` contains demo gallery images.
-- `assets/images/before-after/` contains clearly marked demo pairs until real photos are supplied.
+- `assets/images/AtoZ_logo.jpg` is the interim served brand mark (an owner-supplied
+  transparent/high-res logo + matching favicon remain a Phase-4 TODO).
+- The **gallery and before/after sections are CSS-drawn "coming soon" placeholders**,
+  not image directories — there is intentionally no `gallery/` or `before-after/`
+  folder yet. Real photos arrive from the owners in Phase 4 (see
+  `ASSET_REQUIREMENTS.md` "Future Owner-Supplied Assets").
+- `design-source/` holds the editable brand-source files (LibreOffice `.odg`, card
+  scans). Kept version-controlled but excluded from the published site.
 
 Avoid committing original customer paperwork to the repository.
 
