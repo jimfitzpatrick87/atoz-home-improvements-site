@@ -1,0 +1,13 @@
+# GitHub Pages (Jekyll) build config.
+# The published preview should contain ONLY the marketing site itself:
+# index.html, styles.css, script.js, favicon.svg, and assets/images/.
+# Everything below is kept in the repo for the record but excluded from the
+# public site so internal docs and design-source binaries are not downloadable.
+# No .nojekyll file exists on purpose: that would bypass this exclude list.
+exclude:
+  - design-source/
+  - docs/
+  - ProjectOps/
+  - .projectops
+  - "*.md"
+  - _config.yml

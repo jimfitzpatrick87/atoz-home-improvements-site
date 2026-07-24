@@ -163,7 +163,6 @@ ul { margin: 0; padding: 0; list-style: none; }
   font-size: 1.15rem;
   letter-spacing: 0.02em;
 }
-.brand-name::after { content: ""; }
 .brand-sub {
   font-size: 0.72rem;
   letter-spacing: 0.22em;
@@ -340,7 +339,6 @@ ul { margin: 0; padding: 0; list-style: none; }
   justify-content: center;
   gap: 0.6rem;
   margin: 0;
-  color: var(--gray);
   background:
     repeating-linear-gradient(45deg, rgba(122,122,122,0.05) 0 12px, transparent 12px 24px),
     var(--cream-deep);
