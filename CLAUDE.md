@@ -18,6 +18,7 @@
 - `docs/ASSET_REQUIREMENTS.md` — logo, stock-image, and future photo guidance.
 - `docs/OUTREACH_BRIEF.md` — portable context for drafting the owner outreach email.
 - `Fable_review_projectupdate.md` — read-only project review (Phase 3).
+- `handoff/HANDOFF.md` — brand-alignment change spec from the Claude Design chat (steps 1–3 applied; step 4 not approved), with the source SVGs and reference mockups.
 
 ## What Is This Project?
 
@@ -37,7 +38,7 @@ The single-page MVP is built, QA'd, and deployed live on GitHub Pages (public, H
 The MVP is a static single-page website:
 
 - Semantic HTML contains the content and section structure.
-- CSS handles the red, black, white, and gray visual system, responsiveness, and accessibility states.
+- CSS handles the red, navy, white, and steel-gray visual system (including the saw-blade section motif), responsiveness, and accessibility states.
 - JavaScript is optional and limited to mobile navigation or honest demo-form feedback.
 - GitHub Pages hosts the approval preview.
 - No backend, database, form service, analytics, payment account, or CMS is included.
@@ -64,7 +65,7 @@ Do not add React, a CMS, form processing, payments, online scheduling, customer 
 
 ### GitHub Pages Paths & Build
 
-Use relative asset paths so the site works when hosted under a repository subpath. Pages builds from `master`/root via Jekyll; `_config.yml` excludes `docs/`, `design-source/`, `ProjectOps/`, and `*.md` so only the site itself is published. **Never add a `.nojekyll` file** — it bypasses that exclude list and would expose internal docs and the `design-source/` binaries.
+Use relative asset paths so the site works when hosted under a repository subpath. Pages builds from `master`/root via Jekyll; `_config.yml` excludes `docs/`, `design-source/`, `handoff/`, `ProjectOps/`, and `*.md` so only the site itself is published. **Never add a `.nojekyll` file** — it bypasses that exclude list and would expose internal docs and the `design-source/` binaries.
 
 ### Business Claims
 
@@ -91,7 +92,8 @@ Services and copy rules live in `docs/CONTENT_STRATEGY.md`.
 ## Known Issues & Pending Work
 
 - [x] Implement and deploy the GitHub Pages preview — live at the URL above.
-- [ ] Replace the interim low-res logo JPG with an owner-supplied transparent/high-res version (and a matching favicon).
+- [x] Replace the interim low-res logo JPG — header/footer now use the traced transparent `assets/images/logo-mark-dark.svg` and a matching `favicon.svg`. The JPG remains only as the `apple-touch-icon` raster fallback.
+- [ ] Ask the owners whether they hold the **original logo vector** — the delivered mark is a faithful trace of the printed artwork, not the source file, and the real file would win.
 - [ ] Confirm exact hero copy and section copy with the owners.
 - [ ] Replace clearly-labeled gallery / before-after / testimonial placeholders with real owner-supplied content (if retained).
 - [ ] Collect owner feedback before planning live features.

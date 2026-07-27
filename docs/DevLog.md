@@ -2,6 +2,39 @@
 
 Newest entries appear first. This file records session events and decisions, not durable rules.
 
+## 2026-07-26 — Phase 4: Brand Alignment from the Design Handoff (steps 1–3)
+
+Executed `handoff/HANDOFF.md`, a change spec from a Claude Design chat, covering its three
+approved steps only. Step 4 (structure / rhythm) was explicitly not approved and was not touched.
+
+### Completed
+
+- **Assets.** Copied 8 SVGs (`logo-mark{,-dark,-mono}`, `blade{,-steel,-white,-ink,-gray}`) into `assets/images/` and the new `favicon.svg` to the root. Deleted `assets/images/sawblade.svg` — it was a 32-spike cog, not a saw blade. `AtoZ_logo.jpg` stays as the `apple-touch-icon` raster fallback. Added `handoff/` to the `_config.yml` exclude list, and moved the three new unreferenced binaries (business-card PDF + two scans, ~1MB) out of the served `assets/` tree into `design-source/`, per the Phase 3 hygiene convention.
+- **Palette.** Replaced the eyeballed navy/red tokens with values measured off the owner's cropped logo, and split red by role: `--red` (#E33C20) for graphics only, `--red-solid` (#C7331A) for text-on-white and for any fill carrying a white label, `--red-lift` (#EA6A42) for red text on navy, `--red-dark` for hover. Updated the leftover `rgba(193,39,45,…)` literals and `theme-color`.
+- **The mark.** Header and footer now use `logo-mark-dark.svg`; deleted the white `.brand-mark` chip that existed only because the JPG had no transparency. Header wordmark is now `HOME` / `IMPROVEMENTS` per the mockup.
+- **Blade system.** Deleted all nine `.blade*` pseudo-element rules and their section classes; replaced with the seam system — a zero-height `.seam` element sitting on each section boundary carrying a 4px navy rail, plus three `.seam-blade` variants and one oversized `.hero::before` watermark. Four blades total, down from nine.
+- **Contact.** Moved onto `--navy` with white type, `--red-lift` eyebrow, and a `blade-white.svg` watermark at .08 bleeding off the bottom-left. Footer to `--navy-deep`. All nine `tel:`/`sms:`/`mailto:` anchors kept their markup — colour changed, nothing else.
+
+### Decisions
+
+- **`overflow-x: clip`, not `hidden`.** The handoff prescribed `body { overflow-x: hidden }` to absorb the deliberately-unclipped seam blades. `hidden` makes `body` a scroll container and can break the `position: sticky` header, so `clip` is used on `html, body` instead — same visual result, no scroll container. Sticky verified working.
+- **Type stayed on the system stack** (Jim's call). The handoff's Archivo Black / Lato / Bodoni Moda pairing is still pending an owner answer, and self-hosting would break the project's dependency-free constraint. The handoff explicitly blesses this fallback.
+- **Header wordmark follows the mockup** (Jim's call) — the mark now carries the A/Z monogram, so a repeated "A to Z" text lockup was redundant.
+
+### Verified
+
+- Contrast (computed, not eyeballed): `--text-muted` 6.75:1 on white / 6.08:1 on `--mist`; white on `--red-solid` **5.36:1** and on `--red-dark` 6.99:1; `--red-solid` on white 5.36:1; `--red-lift` on navy 4.76:1; contact key/intro/footer-legal 7.2–9.7:1. Graphic-only `--red` is 4.26:1 on white and the focus ring is 3.54:1 on navy — both clear the 3:1 non-text floor.
+- No horizontal overflow at 320 / 375 / 414 / 560 / 720 / 860 / 960 / 1024 / 1100 / 1200 / 1292 / 1440.
+- Seam blades `display:none` at ≤1100px with rails still present; visible at 1101px+. No blade clipped by a section edge.
+- 9 tel/sms/mailto anchors; `role="note"` on all four disclosures; `aria-hidden` intact on the testimonial list, stars, all service icons and both figures.
+- `sawblade.svg` returns 404 and has no remaining references; all new assets 200. No console errors. Form submit still shows the honest message and fires zero network requests.
+
+### Pending
+
+- Ask the owners whether they hold the **original logo vector** — the delivered mark is a faithful trace, not the source, and the real file would win.
+- At 16px the favicon is unavoidably muddy (24 teeth, two rings). If a true 16px favicon matters, cut a second asset with the teeth removed.
+- Pre-existing, left alone: the contact `(text)` link wraps to its own line because `.contact-list li` is a 2-column grid and the row has three children. The mockup shows it inline. Not a handoff item — flag for the next approved pass.
+
 ## 2026-07-24 — Phase 3: QA, GitHub Pages Deploy, and Fable Review
 
 ### Completed

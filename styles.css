@@ -9,26 +9,37 @@
 /* 1. Tokens + reset                                                          */
 /* -------------------------------------------------------------------------- */
 :root {
-  /* Brand palette */
-  --red: #c1272d;
-  --red-dark: #9e1e24;
-  --ink: #1a1a1a;
-  --ink-soft: #33312e;
-  --gray: #7a7a7a;
-  --gray-light: #d9d5cd;
-  --cream: #f5f1e9;
-  --cream-deep: #ece5d8;
+  /* Brand palette measured off the owner's cropped logo (not the flatbed scan,
+     which crushed the darks and hid the blade's two-tone construction). */
+  --navy: #212635;
+  --navy-deep: #171b27;
+  --navy-soft: #2c3242;
+
+  /* The red splits by ROLE and must not be collapsed back into one token.
+     #E33C20 is the true brand ink but a weak carrier of normal-size text in
+     both directions: 4.29:1 as text on white, 4.26:1 under white text. Both
+     miss the 4.5:1 AA floor, and every primary action here is a white label
+     on a red fill. */
+  --red: #e33c20;        /* graphic fills, rules, icon strokes, display type only */
+  --red-solid: #c7331a;  /* button/tag fills carrying white text, AND red text on white */
+  --red-lift: #ea6a42;   /* red text on navy surfaces */
+  --red-dark: #a82a12;   /* button hover */
+
+  --steel: #8a8a8b;
+  --steel-light: #c6c7c9;
+  --mist: #f2f3f5;
+  --mist-deep: #e7e9ec;
   --white: #ffffff;
 
   /* Semantic */
   --bg: var(--white);
-  --bg-alt: var(--cream);
-  --text: var(--ink);
-  --text-muted: #5c584f;
-  --border: #e4ded2;
-  --shadow-sm: 0 1px 2px rgba(26, 26, 26, 0.06), 0 2px 8px rgba(26, 26, 26, 0.05);
-  --shadow-md: 0 6px 18px rgba(26, 26, 26, 0.10);
-  --shadow-lg: 0 18px 40px rgba(26, 26, 26, 0.16);
+  --bg-alt: var(--mist);
+  --text: var(--navy);
+  --text-muted: #565c64;
+  --border: #dde0e4;
+  --shadow-sm: 0 1px 2px rgba(23, 27, 39, 0.06), 0 2px 8px rgba(23, 27, 39, 0.06);
+  --shadow-md: 0 6px 18px rgba(23, 27, 39, 0.12);
+  --shadow-lg: 0 18px 40px rgba(23, 27, 39, 0.18);
 
   /* Type */
   --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -55,6 +66,12 @@
 
 html { scroll-behavior: smooth; }
 
+/* The seam blades are unclipped by design, so they extend the document box.
+   Without this the page gains a horizontal scrollbar at every width below
+   ~1292px. `clip` rather than `hidden`: hidden would make body a scroll
+   container and break the sticky header. */
+html, body { overflow-x: clip; }
+
 body {
   margin: 0;
   font-family: var(--font);
@@ -70,7 +87,8 @@ img { max-width: 100%; height: auto; display: block; }
 h1, h2, h3 { line-height: 1.12; margin: 0; letter-spacing: -0.02em; text-wrap: balance; }
 p { margin: 0; text-wrap: pretty; }
 
-a { color: var(--red); text-decoration: none; }
+/* Text red on white must be --red-solid; --red itself misses AA at normal size. */
+a { color: var(--red-solid); text-decoration: none; }
 a:hover { text-decoration: underline; }
 
 ul { margin: 0; padding: 0; list-style: none; }
@@ -91,10 +109,11 @@ ul { margin: 0; padding: 0; list-style: none; }
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--red);
+  color: var(--red-solid);
   margin-bottom: var(--sp-1);
 }
 
+/* The rule is a graphic, so it can carry the true brand ink. */
 .eyebrow::before {
   content: "";
   display: inline-block;
@@ -108,6 +127,41 @@ ul { margin: 0; padding: 0; list-style: none; }
 .section { padding-block: var(--sp-6); }
 .section-alt { background: var(--bg-alt); }
 
+/* Saw-blade motif ---------------------------------------------------------- */
+/* A blade belongs to a section BOUNDARY, not to a section. The old system gave
+   each blade to one overflow:hidden section, so the section edge sawed it off
+   in a dead-straight line and no two cuts lined up. Here the blade hangs off a
+   zero-height element sitting ON the seam, with both halves translated
+   together - structurally incapable of misaligning. Decorative only. */
+.seam { position: relative; z-index: 1; height: 0; }
+.seam::before {                       /* the kerf rail - echoes the card's navy bar */
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 4px;
+  background: var(--navy);
+  transform: translateY(-50%);
+}
+.seam-blade::after {                  /* the blade straddling the boundary */
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 20rem; height: 20rem;
+  background: url("assets/images/blade-steel.svg") center / contain no-repeat;
+  opacity: 0.22;
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+/* The container is 1140px, so 466px parks the blade in the outer gutter with
+   only a faint overlap into the content column. That overlap is intentional and
+   card-faithful, which is why the opacity above must not go higher. */
+.seam-right::after { left:  calc(50% + 466px); }
+.seam-left::after  { right: calc(50% + 466px); }
+
+/* Keep section content above the seam layer. */
+.section, .hero, .contact { position: relative; z-index: 0; }
+.section > .container, .hero > .container { position: relative; z-index: 2; }
+
 .section-head { max-width: 44rem; margin-bottom: var(--sp-5); }
 .section-head h2 { font-size: var(--fs-h2); font-weight: 800; }
 .section-intro { color: var(--text-muted); font-size: var(--fs-lead); margin-top: var(--sp-2); }
@@ -115,7 +169,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .disclosure {
   margin-top: var(--sp-2);
   padding: 0.7rem 0.95rem;
-  background: rgba(193, 39, 45, 0.05);
+  background: rgba(227, 60, 32, 0.05);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   color: var(--text-muted);
@@ -127,7 +181,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   left: -999px;
   top: 0;
   z-index: 200;
-  background: var(--ink);
+  background: var(--navy);
   color: var(--white);
   padding: 0.7rem 1.1rem;
   border-radius: 0 0 var(--radius-sm) 0;
@@ -141,7 +195,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   position: sticky;
   top: 0;
   z-index: 100;
-  background: var(--ink);
+  background: var(--navy);
   color: var(--white);
   box-shadow: var(--shadow-sm);
 }
@@ -156,18 +210,23 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 .brand { display: flex; align-items: center; gap: 0.7rem; color: var(--white); }
 .brand:hover { text-decoration: none; }
-.brand-mark { border-radius: 6px; background: var(--white); padding: 2px; }
+/* No white chip: the mark is a transparent SVG and sits directly on the navy. */
+.brand-mark { display: block; }
 .brand-text { display: flex; flex-direction: column; line-height: 1.05; }
+/* Wordmark echoes the card: small tracked HOME over a wider IMPROVEMENTS. */
 .brand-name {
   font-weight: 800;
-  font-size: 1.15rem;
-  letter-spacing: 0.02em;
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
 }
 .brand-sub {
-  font-size: 0.72rem;
-  letter-spacing: 0.22em;
+  font-weight: 800;
+  font-size: 1.18rem;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--gray-light);
+  /* Red text on navy needs the lifted value; --red-solid drops below AA here. */
+  color: var(--red-lift);
 }
 
 .site-nav { display: flex; align-items: center; }
@@ -225,7 +284,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 /* -------------------------------------------------------------------------- */
 .btn {
   --btn-fg: var(--white);
-  --btn-bg: var(--red);
+  --btn-bg: var(--red-solid);
   display: inline-flex;
   flex-direction: column;
   align-items: flex-start;
@@ -250,23 +309,25 @@ ul { margin: 0; padding: 0; list-style: none; }
 .btn:active { transform: scale(0.97); }
 .btn .btn-detail { font-weight: 600; font-size: 0.82rem; opacity: 0.9; }
 
-.btn-primary { --btn-bg: var(--red); --btn-fg: var(--white); }
+/* Every primary action is a white normal-size label on a red fill, so the fill
+   has to clear 4.5:1 - that is --red-solid, never --red. */
+.btn-primary { --btn-bg: var(--red-solid); --btn-fg: var(--white); }
 .btn-primary:hover { background: var(--red-dark); border-color: var(--red-dark); }
 
-.btn-dark { --btn-bg: var(--ink); --btn-fg: var(--white); }
-.btn-dark:hover { background: #000; border-color: #000; }
+.btn-dark { --btn-bg: var(--navy); --btn-fg: var(--white); }
+.btn-dark:hover { background: var(--navy-deep); border-color: var(--navy-deep); }
 
 .btn-outline {
-  --btn-bg: transparent; --btn-fg: var(--ink);
-  border-color: var(--ink);
+  --btn-bg: transparent; --btn-fg: var(--navy);
+  border-color: var(--navy);
 }
-.btn-outline:hover { background: var(--ink); color: var(--white); }
+.btn-outline:hover { background: var(--navy); color: var(--white); }
 
 .btn-ghost {
-  --btn-bg: transparent; --btn-fg: var(--ink);
-  border-color: var(--gray-light);
+  --btn-bg: transparent; --btn-fg: var(--navy);
+  border-color: var(--steel-light);
 }
-.btn-ghost:hover { border-color: var(--red); color: var(--red); background: rgba(193,39,45,0.05); }
+.btn-ghost:hover { border-color: var(--red-solid); color: var(--red-solid); background: rgba(227,60,32,0.05); }
 
 .btn-sm {
   flex-direction: row;
@@ -282,9 +343,22 @@ ul { margin: 0; padding: 0; list-style: none; }
 /* -------------------------------------------------------------------------- */
 .hero {
   background:
-    radial-gradient(1200px 500px at 85% -10%, rgba(193, 39, 45, 0.08), transparent 60%),
-    linear-gradient(180deg, var(--cream) 0%, var(--white) 100%);
+    radial-gradient(1100px 460px at 88% -12%, rgba(227, 60, 32, 0.07), transparent 62%),
+    radial-gradient(900px 420px at 5% 110%, rgba(33, 38, 53, 0.07), transparent 60%),
+    linear-gradient(180deg, var(--mist) 0%, var(--white) 100%);
   border-bottom: 1px solid var(--border);
+  overflow: hidden;
+}
+/* One oversized arc behind the hero - the card's own watermark move. */
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  top: -20rem; right: -18rem;
+  width: 54rem; height: 54rem;
+  background: url("assets/images/blade-steel.svg") center / contain no-repeat;
+  opacity: 0.16;
 }
 .hero-grid {
   display: grid;
@@ -341,8 +415,8 @@ ul { margin: 0; padding: 0; list-style: none; }
   margin: 0;
   background:
     repeating-linear-gradient(45deg, rgba(122,122,122,0.05) 0 12px, transparent 12px 24px),
-    var(--cream-deep);
-  border: 1px dashed var(--gray-light);
+    var(--mist-deep);
+  border: 1px dashed var(--steel-light);
   border-radius: var(--radius);
   text-align: center;
   font-size: 0.86rem;
@@ -350,7 +424,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   letter-spacing: 0.02em;
 }
 .media-placeholder { color: var(--text-muted); }
-.placeholder-glyph { color: var(--gray); opacity: 0.85; }
+.placeholder-glyph { color: var(--steel); opacity: 0.85; }
 
 .hero-media { aspect-ratio: 4 / 3; box-shadow: var(--shadow-md); }
 .hero-media figcaption { color: var(--text-muted); }
@@ -372,7 +446,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
 }
 @media (hover: hover) and (pointer: fine) {
-  .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: var(--gray-light); }
+  .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: var(--steel-light); }
 }
 
 .service-card { position: relative; padding-top: calc(var(--sp-3) + 0.4rem); }
@@ -407,7 +481,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .ba-tag {
   position: absolute;
   top: 0.8rem; left: 0.8rem;
-  background: var(--ink);
+  background: var(--navy);
   color: var(--white);
   font-size: 0.72rem;
   font-weight: 700;
@@ -416,12 +490,13 @@ ul { margin: 0; padding: 0; list-style: none; }
   padding: 0.25rem 0.6rem;
   border-radius: 4px;
 }
-.ba-tag-after { background: var(--red); }
+/* Carries a white uppercase label - fill must be --red-solid. */
+.ba-tag-after { background: var(--red-solid); }
 .ba-slot figcaption { color: var(--text-muted); }
 
 /* Testimonials */
 .testimonial-card.is-placeholder { color: var(--text-muted); }
-.stars { color: var(--gray-light); letter-spacing: 0.15em; margin-bottom: 0.6rem; }
+.stars { color: var(--steel-light); letter-spacing: 0.15em; margin-bottom: 0.6rem; }
 .testimonial-quote { font-style: italic; color: var(--text-muted); }
 .testimonial-name { margin-top: var(--sp-2); font-weight: 700; color: var(--text-muted); font-size: 0.9rem; }
 
@@ -478,7 +553,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .field textarea {
   font: inherit;
   padding: 0.6rem 0.7rem;
-  border: 1px solid var(--gray-light);
+  border: 1px solid var(--steel-light);
   border-radius: var(--radius-sm);
   background: var(--white);
   color: var(--text);
@@ -488,16 +563,37 @@ ul { margin: 0; padding: 0; list-style: none; }
 .field select:focus,
 .field textarea:focus {
   outline: none;
-  border-color: var(--red);
-  box-shadow: 0 0 0 3px rgba(193, 39, 45, 0.18);
+  border-color: var(--red-solid);
+  box-shadow: 0 0 0 3px rgba(227, 60, 32, 0.2);
 }
 .form-actions { display: flex; flex-direction: column; gap: var(--sp-2); }
-.form-status { font-size: 0.95rem; font-weight: 600; color: var(--red); min-height: 1.2em; }
+.form-status { font-size: 0.95rem; font-weight: 600; color: var(--red-solid); min-height: 1.2em; }
 .form-status:empty { display: none; }
 
 /* -------------------------------------------------------------------------- */
 /* 10. Contact                                                                */
 /* -------------------------------------------------------------------------- */
+/* The card's information bar: navy ground, white type. This gives the page a
+   spine and is the one section besides the hero that still clips its own art. */
+.contact {
+  background: var(--navy);
+  color: var(--white);
+  overflow: hidden;
+}
+.contact::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  bottom: -14rem; left: -12rem;
+  width: 34rem; height: 34rem;
+  background: url("assets/images/blade-white.svg") center / contain no-repeat;
+  opacity: 0.08;
+}
+.contact .eyebrow { color: var(--red-lift); }
+.contact .eyebrow::before { background: var(--red-lift); }
+.contact .section-intro { color: rgba(255, 255, 255, 0.78); }
+
 .contact-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -512,22 +608,25 @@ ul { margin: 0; padding: 0; list-style: none; }
   gap: var(--sp-2);
   align-items: baseline;
   padding-bottom: var(--sp-2);
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
 }
 .contact-key {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   font-size: 0.78rem;
-  color: var(--text-muted);
+  color: rgba(255, 255, 255, 0.66);
 }
-.contact-list a { font-weight: 700; font-size: 1.05rem; }
-.contact-alt { margin-left: 0.5rem; font-size: 0.85rem; font-weight: 600; }
+/* Colour only - these stay real tel:/sms:/mailto: anchors. White, not red:
+   --red-solid drops below AA on navy. */
+.contact-list a { font-weight: 700; font-size: 1.05rem; color: var(--white); }
+/* Needs the .contact-list prefix to outrank the white anchor rule above. */
+.contact-list .contact-alt { margin-left: 0.5rem; font-size: 0.85rem; font-weight: 600; color: var(--red-lift); }
 
 /* -------------------------------------------------------------------------- */
 /* 11. Footer                                                                 */
 /* -------------------------------------------------------------------------- */
-.site-footer { background: var(--ink); color: var(--gray-light); padding-block: var(--sp-4); }
+.site-footer { background: var(--navy-deep); color: var(--steel-light); padding-block: var(--sp-4); }
 .footer-inner {
   display: flex;
   flex-wrap: wrap;
@@ -536,7 +635,6 @@ ul { margin: 0; padding: 0; list-style: none; }
   gap: var(--sp-3);
 }
 .footer-brand { display: flex; align-items: center; gap: 0.8rem; }
-.footer-brand .brand-mark { background: var(--white); border-radius: 6px; padding: 2px; }
 .footer-name { color: var(--white); font-weight: 700; }
 .footer-meta { font-size: 0.88rem; }
 /* On the dark footer, a quiet-but-AA legal line needs a LIGHT value, not a darker gray. */
@@ -564,7 +662,7 @@ ul { margin: 0; padding: 0; list-style: none; }
     flex-direction: column;
     align-items: stretch;
     gap: 0;
-    background: var(--ink);
+    background: var(--navy);
     border-top: 1px solid rgba(255,255,255,0.12);
     box-shadow: var(--shadow-lg);
     max-height: 0;
@@ -577,6 +675,15 @@ ul { margin: 0; padding: 0; list-style: none; }
   .nav-menu > li:first-child { border-top: none; }
   .nav-cta { padding: var(--sp-2) var(--sp-3); }
   .nav-cta .btn { justify-content: center; }
+}
+
+/* Below the container width the blade would land on copy - rails only. */
+@media (max-width: 1100px) {
+  .seam-blade::after { display: none; }
+}
+
+@media (max-width: 960px) {
+  .hero::before { top: -12rem; right: -14rem; width: 34rem; height: 34rem; }
 }
 
 @media (max-width: 560px) {

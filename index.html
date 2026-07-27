@@ -8,6 +8,8 @@
 
   <!-- Relative paths only: this preview may be hosted under a GitHub Pages project subpath. -->
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="apple-touch-icon" href="assets/images/AtoZ_logo.jpg" />
+  <meta name="theme-color" content="#212635" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -17,11 +19,12 @@
   <header class="site-header" id="top">
     <div class="container header-inner">
       <a class="brand" href="#top" aria-label="A to Z Home Improvements home">
-        <img class="brand-mark" src="assets/images/AtoZ_logo.jpg" width="48" height="48"
-             alt="A to Z Home Improvements logo: an A-to-Z monogram inside a gear ring" />
+        <!-- Traced from the owner's logo. Transparent, so it needs no white chip on the navy bar. -->
+        <img class="brand-mark" src="assets/images/logo-mark-dark.svg" width="48" height="48"
+             alt="A to Z Home Improvements logo: an A-to-Z monogram on a saw blade" />
         <span class="brand-text">
-          <span class="brand-name">A to Z</span>
-          <span class="brand-sub">Home Improvements</span>
+          <span class="brand-name">Home</span>
+          <span class="brand-sub">Improvements</span>
         </span>
       </a>
 
@@ -84,6 +87,9 @@
         </figure>
       </div>
     </section>
+
+    <!-- Seam: the blade belongs to the boundary, not to either section. Decorative. -->
+    <div class="seam seam-blade seam-right" aria-hidden="true"></div>
 
     <!-- ==================== SERVICES ==================== -->
     <section class="section" id="services" aria-labelledby="services-heading">
@@ -155,6 +161,8 @@
       </div>
     </section>
 
+    <div class="seam" aria-hidden="true"></div>
+
     <!-- ==================== ABOUT / TRUST ==================== -->
     <section class="section section-alt" id="about" aria-labelledby="about-heading">
       <div class="container about-grid">
@@ -184,6 +192,8 @@
       </div>
     </section>
 
+    <div class="seam" aria-hidden="true"></div>
+
     <!-- ==================== GALLERY ==================== -->
     <section class="section" id="gallery" aria-labelledby="gallery-heading">
       <div class="container">
@@ -205,6 +215,8 @@
         </ul>
       </div>
     </section>
+
+    <div class="seam seam-blade seam-left" aria-hidden="true"></div>
 
     <!-- ==================== BEFORE / AFTER ==================== -->
     <section class="section section-alt" id="before-after" aria-labelledby="ba-heading">
@@ -228,6 +240,8 @@
         </div>
       </div>
     </section>
+
+    <div class="seam" aria-hidden="true"></div>
 
     <!-- ==================== TESTIMONIALS ==================== -->
     <section class="section" id="testimonials" aria-labelledby="testimonials-heading">
@@ -258,6 +272,8 @@
         </ul>
       </div>
     </section>
+
+    <div class="seam seam-blade seam-right" aria-hidden="true"></div>
 
     <!-- ==================== ESTIMATE FORM (VISUAL ONLY) ==================== -->
     <section class="section section-alt" id="estimate" aria-labelledby="estimate-heading">
@@ -363,7 +379,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <img class="brand-mark" src="assets/images/AtoZ_logo.jpg" width="40" height="40"
+        <img class="brand-mark" src="assets/images/logo-mark-dark.svg" width="40" height="40"
              alt="A to Z Home Improvements logo" />
         <div>
           <p class="footer-name">A to Z Home Improvements Multi-Trades LLC</p>

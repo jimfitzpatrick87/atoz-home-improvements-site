@@ -1,6 +1,6 @@
 # Master Plan — A to Z Home Improvements Website
 
-**Status:** Active · **Current Phase:** 4 · **Updated:** 2026-07-24
+**Status:** Active · **Current Phase:** 4 · **Updated:** 2026-07-26
 
 ## Product Direction
 
@@ -48,9 +48,23 @@ Build the smallest credible single-page marketing site needed to demonstrate the
 
 **Completion gate:** Met — a public preview URL works correctly and is ready to show the owners.
 
-## Phase 4 — Owner Review and Iteration Plan ⬜ NOT STARTED
+## Phase 4 — Owner Review and Iteration Plan 🔄 IN PROGRESS
 
 **Goal:** Convert owner feedback into a prioritized, approved next phase rather than guessing.
+
+### Brand alignment (design handoff, steps 1–3) ✅ DONE
+
+Executed `handoff/HANDOFF.md` — a change spec from a Claude Design chat, prepared from the
+business-card photo and the owner's cropped logo. Step 4 (structure / rhythm) is **not approved**
+and was not touched: no copy, service-grid, icon, or business-claim changes.
+
+- [x] **Palette** re-measured off the owner's logo; red split by role (`--red` graphics only, `--red-solid` for text-on-white and white-label fills, `--red-lift` on navy). All ratios recomputed and passing — see `docs/DevLog.md`.
+- [x] **The mark** — header/footer now use the traced transparent `logo-mark-dark.svg`; the white chip that existed only for the JPG is gone. Wordmark is `HOME` / `IMPROVEMENTS` per the mockup.
+- [x] **Blade system** rebuilt: nine section-owned, edge-clipped blades replaced by four boundary-owned ones (`.seam` rail + `.seam-blade`, plus the hero watermark). No blade can misalign now because it belongs to the seam, not to a section.
+- [x] **Contact** moved onto navy with a white blade watermark; footer to `--navy-deep`. All nine tel/sms/mailto anchors unchanged apart from colour.
+- [ ] Owner question: do they hold the **original logo vector**? The delivered mark is a faithful trace, not the source.
+
+### Owner review (not started)
 
 - [ ] Review branding, copy, services, contact priority, images, and service area with the owners.
 - [ ] Replace inaccurate or unwanted demo content.

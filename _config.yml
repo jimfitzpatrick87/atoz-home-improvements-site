@@ -7,6 +7,7 @@
 exclude:
   - design-source/
   - docs/
+  - handoff/
   - ProjectOps/
   - .projectops
   - "*.md"

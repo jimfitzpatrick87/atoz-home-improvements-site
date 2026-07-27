@@ -41,7 +41,7 @@ Create a clean, trustworthy contractor website that:
 ### Included
 
 - One responsive scrolling page
-- Existing logo and red / black / white / gray brand palette
+- Existing logo and red / navy / white / steel-gray brand palette (navy and the saw-blade motif sampled from the business card)
 - Hero section with call, text, and email actions
 - Services section
 - About / trust section
