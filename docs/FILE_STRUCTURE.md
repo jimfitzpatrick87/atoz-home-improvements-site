@@ -11,17 +11,34 @@ atoz-home-improvements-site/
 ├── index.html                 # The single page: content, structure, links, form markup
 ├── styles.css                 # Full visual system, responsive layout, a11y states
 ├── script.js                  # Small vanilla-JS progressive enhancement (nav, form msg, reveal)
-├── favicon.svg                # Interim favicon (replace with mark from real high-res logo)
+├── favicon.svg                # Traced mark on navy (simplified: no hairline ring, no "TO")
 ├── _config.yml                # Jekyll/Pages build config: exclude list (see below)
+├── .graphifyignore            # Keeps the knowledge graph off duplicates and derived output
 ├── assets/
 │   └── images/
 │       ├── .gitkeep
-│       └── AtoZ_logo.jpg       # Interim served logo (transparent/high-res PNG is a TODO)
+│       ├── AtoZ_logo.jpg       # Raster apple-touch-icon fallback only (no longer the served mark)
+│       ├── logo-mark.svg       # Traced monogram, full colour on light
+│       ├── logo-mark-dark.svg  # Header + footer lockup (Z knocks out white on navy)
+│       ├── logo-mark-mono.svg  # Single-colour white, for stamps/watermarks
+│       ├── blade.svg           # Two-tone blade (steel plate + navy ring)
+│       ├── blade-steel.svg     # Hero watermark + seam blades
+│       ├── blade-white.svg     # Blades on navy surfaces (contact section)
+│       ├── blade-ink.svg       # Flat navy variant
+│       └── blade-gray.svg      # Low-contrast fallback
+├── handoff/                   # NOT served (excluded) — the brand-alignment change spec
+│   ├── HANDOFF.md             #   the spec itself; where the brand decisions are argued
+│   ├── favicon.svg            #   source copies of the delivered assets
+│   ├── assets/images/*.svg
+│   └── reference/             #   mockup PNGs + side-by-side comparison pages
 ├── design-source/             # NOT served (excluded) — editable brand-source binaries
 │   ├── AtoZ_logo.odg
 │   ├── business_card_front.jpg
 │   ├── business_card_front.odg
-│   └── business_card_front_scan.jpg
+│   ├── business_card_front_scan.jpg
+│   ├── new_businesscard_atoZ.jpg
+│   ├── new_businesscard_atoZ_logo.png
+│   └── A to Z Business card Jul 26, 2026.pdf
 ├── README.md
 ├── PROJECT.md
 ├── AGENTS.md
@@ -46,15 +63,15 @@ atoz-home-improvements-site/
 
 Pages publishes the whole `master` branch root through Jekyll. `_config.yml`'s
 `exclude:` list keeps internal files off the public site: `design-source/`,
-`docs/`, `ProjectOps/`, `.projectops`, and all `*.md`. Only `index.html`,
+`docs/`, `handoff/`, `ProjectOps/`, `.projectops`, and all `*.md`. Only `index.html`,
 `styles.css`, `script.js`, `favicon.svg`, and `assets/images/` are published.
 
 - **Do NOT add a `.nojekyll` file** — it bypasses `_config.yml` `exclude:` and would
   publish every internal doc and the `design-source/` binaries.
 - The served files contain no Jekyll/Liquid tokens (`{{` / `{%`), so Jekyll passes
   them through unchanged.
-- Verified live: served paths return 200; `docs/`, `design-source/`, and `*.md`
-  return 404 on the Pages URL.
+- Verified live: served paths return 200; `docs/`, `design-source/`, `handoff/`, and
+  `*.md` return 404 on the Pages URL.
 
 ## Ownership
 
@@ -68,14 +85,23 @@ Pages publishes the whole `master` branch root through Jekyll. `_config.yml`'s
 
 ### Assets
 
-- `assets/images/AtoZ_logo.jpg` is the interim served brand mark (an owner-supplied
-  transparent/high-res logo + matching favicon remain a Phase-4 TODO).
+- `assets/images/logo-mark-dark.svg` is the served brand mark in the header and footer;
+  `favicon.svg` is the matching simplified cut. Both are **traced** from the printed
+  artwork — a faithful reconstruction, not the source. If the owners hold the original
+  vector, it wins (open Phase-4 question).
+- `assets/images/AtoZ_logo.jpg` survives only as the `apple-touch-icon` raster fallback.
+- The `blade*.svg` set is decorative: `blade-steel.svg` drives the hero watermark and the
+  seam blades, `blade-white.svg` the contact-section watermark. `blade.svg`, `blade-ink.svg`,
+  and `blade-gray.svg` are unused variants kept for future surfaces.
 - The **gallery and before/after sections are CSS-drawn "coming soon" placeholders**,
   not image directories — there is intentionally no `gallery/` or `before-after/`
   folder yet. Real photos arrive from the owners in Phase 4 (see
   `ASSET_REQUIREMENTS.md` "Future Owner-Supplied Assets").
 - `design-source/` holds the editable brand-source files (LibreOffice `.odg`, card
-  scans). Kept version-controlled but excluded from the published site.
+  scans, the business-card PDF). Kept version-controlled but excluded from the published
+  site. **Unreferenced binaries belong here, not in `assets/`** — `assets/` is served.
+- `handoff/` holds the brand-alignment change spec and its source assets. Excluded from
+  the build; `HANDOFF.md` is the provenance for the palette, mark, and blade decisions.
 
 Avoid committing original customer paperwork to the repository.
 

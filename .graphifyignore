@@ -1,0 +1,20 @@
+# Keep the knowledge graph pointed at things that carry meaning.
+# Patterns are relative to this file's directory.
+
+# graphify's own output - ingesting it creates a feedback loop where the
+# report becomes a source for the next report.
+graphify-out/
+
+# handoff/ mirrors assets/images/ exactly. Keep HANDOFF.md (the spec, which
+# is where the brand decisions live); skip the duplicate binaries and the
+# reference screenshots - vision extraction on a saw-blade SVG yields nothing.
+handoff/assets/
+handoff/reference/
+
+# Brand assets. Geometry, not knowledge - what they are and why is recorded
+# in HANDOFF.md and docs/DevLog.md.
+assets/images/
+favicon.svg
+
+# Unreferenced design binaries: business-card scans and the source .odg files.
+design-source/

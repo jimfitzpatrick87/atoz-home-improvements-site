@@ -1,6 +1,6 @@
 # Plan Handoff — A to Z Home Improvements Website
 
-**For session:** Phase 4 — Owner Review and Iteration Plan · **Written:** 2026-07-24 · **By:** Claude (Opus)
+**For session:** Phase 4 — Owner Review and Iteration Plan · **Written:** 2026-07-26 · **By:** Claude (Opus 5)
 
 ## Where We Left Off
 
@@ -10,8 +10,17 @@ deployed live on GitHub Pages:
 **https://jimfitzpatrick87.github.io/atoz-home-improvements-site/**
 
 It is public, HTTPS, and verified on desktop and mobile (Jim confirmed nav/links on both).
-A Fable project review passed with no blocking findings, and all applied. Internal docs
-and design-source files are excluded from the public site via `_config.yml`.
+A Fable project review passed with no blocking findings, and all applied. Internal docs,
+`handoff/`, and design-source files are excluded from the public site via `_config.yml`.
+
+**2026-07-26 — brand alignment shipped.** Executed `handoff/HANDOFF.md` (steps 1-3 only:
+palette, mark, blade system). The site now uses inks measured off the owner's logo with red
+split by role, the traced `logo-mark-dark.svg` in place of the JPG-in-a-white-chip, a
+boundary-owned seam/blade system replacing the nine misaligning section blades, and a navy
+contact section. Deployed and verified live. Step 4 (structure / rhythm) is **not approved** —
+do not restructure the service grid or rewrite copy. Full detail in `docs/DevLog.md`.
+
+**The site is now ready to show the owners.** Nothing further should be built before they see it.
 
 ## Do Next (in order)
 
@@ -33,15 +42,25 @@ and design-source files are excluded from the public site via `_config.yml`.
 - [ ] Whether the full street address should stay in the contact section or move to the footer only.
 - [ ] Any licensing/subcontracting wording restrictions for ductless AC, plumbing/heating, or electrical.
 - [ ] Commercial framing of Jim's offer (free demo vs. paid build/hosting) — shapes the outreach.
-- [ ] Confirm the interim logo can be replaced with an owner-supplied transparent/high-res file.
+- [ ] **Do the owners hold the original logo vector?** The mark now on the site is a faithful
+      trace of the printed artwork, not the source file. If they have the real one, it wins.
+- [ ] Typography: the handoff recommends Archivo Black / Lato / Bodoni Moda (self-hosted woff2,
+      ~45KB). Currently on the system stack to stay dependency-free. Needs an owner answer
+      before spending the budget.
+- [ ] Whether a second, toothless favicon asset is worth cutting — the mark has 24 teeth and
+      two rings, so it is unavoidably muddy at 16px.
 
 ## Watch Out For
 
 - Keep all placeholder labeling and the visual-only form until the owners approve real content.
 - Do not add business claims (hours, warranties, certifications, pricing, emergency service,
   financing, guarantees) without owner confirmation.
-- Do **not** add a `.nojekyll` file — it bypasses `_config.yml` and would expose `docs/` and
-  `design-source/` on the public site.
+- Do **not** add a `.nojekyll` file — it bypasses `_config.yml` and would expose `docs/`,
+  `handoff/`, and `design-source/` on the public site.
+- **Do not collapse the three red tokens back into one.** `--red` (#E33C20) is the true brand
+  ink but fails AA as normal-size text in both directions; `--red-solid` carries text-on-white
+  and any fill under a white label; `--red-lift` is red text on navy. Rationale in `handoff/HANDOFF.md`.
+- Unreferenced binaries go in `design-source/`, never `assets/` — `assets/` is served.
 - Never publish private customer or invoice information.
 - Do not build live features (form delivery, payments) until owners validate the marketing
   site and approve a scoped, budgeted next phase.
