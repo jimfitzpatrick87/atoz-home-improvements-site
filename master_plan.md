@@ -4,7 +4,7 @@
 
 ## Project Status - Shelved
 
-Cancelled by Jim on 2026-12-27: no side websites for clients for now. The public preview site is still up until Jim decides.
+Cancelled by Jim on 2026-12-27: no side websites for clients for now. The public preview site was taken down the same day; the repo keeps everything needed to publish it again.
 
 ## Product Direction
 
