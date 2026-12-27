@@ -1,6 +1,10 @@
 # Master Plan — A to Z Home Improvements Website
 
-**Status:** Active · **Current Phase:** 4 · **Updated:** 2026-07-26
+**Status:** Shelved · **Current Phase:** 4 · **Updated:** 2026-07-26
+
+## Project Status - Shelved
+
+Cancelled by Jim on 2026-12-27: no side websites for clients for now. The public preview site is still up until Jim decides.
 
 ## Product Direction
 
@@ -48,7 +52,7 @@ Build the smallest credible single-page marketing site needed to demonstrate the
 
 **Completion gate:** Met — a public preview URL works correctly and is ready to show the owners.
 
-## Phase 4 — Owner Review and Iteration Plan 🔄 IN PROGRESS
+## Phase 4 — Owner Review and Iteration Plan ⛔ BLOCKED
 
 **Goal:** Convert owner feedback into a prioritized, approved next phase rather than guessing.
 
